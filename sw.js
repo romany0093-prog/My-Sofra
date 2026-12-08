@@ -1,7 +1,7 @@
 /* My Sofra – service worker
    Caches the app shell so the installed app (customer, kitchen and courier PWA) opens fast.
    Live data (Supabase API) is never cached. Bump VERSION on every release. */
-const VERSION = 'mysofra-v1';
+const VERSION = 'mysofra-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './assets/icons/icon.svg', './assets/icons/icon-192.png', './assets/icons/icon-512.png', './assets/icons/maskable-512.png'];
 const STATIC_HOSTS = ['cdn.jsdelivr.net', 'unpkg.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL))); });

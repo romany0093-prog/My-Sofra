@@ -5,7 +5,7 @@ import os, sys, pathlib
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-BASE = os.environ.get('BASE', (ROOT / 'index.html').as_uri())
+BASE = os.environ.get('BASE', (ROOT / 'index.html').as_uri() + '?demo=1')  # demo mode: offline, no Supabase
 errors = []
 IGNORE = ('tile.openstreetmap', 'unpkg', 'fonts.g', 'ERR_', 'Failed to load resource', 'supabase')
 
